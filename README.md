@@ -101,9 +101,9 @@ The Python tests cover calendars, holidays, leave, coverage gaps, locks, repair,
 
 ### Render
 
-The included `render.yaml` defines a single-instance Python web service with a persistent disk. Push this project to a Git repository, connect it to Render, and create a Blueprint from the file. Review the plan and disk costs before creating the service. Render provides the public URL after a successful deployment. A live public URL cannot be created from this workspace without access to a hosting account.
+The included `render.yaml` defines a single-instance free Python web service for assessment demos. Push this project to GitHub, connect it to Render, and create a Blueprint from the file. Render provides a public URL after a successful deployment. Free instances may sleep while idle, and their local files are temporary. This app uses SQLite, so changes made in the public demo may be lost after restart or redeploy. Use fictional sample data only. A live URL requires a hosting account.
 
-The disk is necessary for SQLite changes to survive redeployment. Render documents [persistent disks](https://render.com/docs/disks) and [Blueprint configuration](https://render.com/docs/blueprint-spec). The configuration uses one worker because the application serializes writes within a single process.
+The configuration uses one worker because the application serializes writes within a single process. For persistent data, a paid service with a persistent disk or a managed database would be needed.
 
 ### Docker
 
