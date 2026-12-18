@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!roster.py
+!server.py
+!web/
+!web/**
