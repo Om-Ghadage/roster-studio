@@ -142,6 +142,10 @@ class Conflict(ValueError):
 
 def app(environ, start_response):
     path, method = environ["PATH_INFO"], environ["REQUEST_METHOD"]
+    if path == "/health" and method in ("GET", "HEAD"):
+        start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8"),
+                                   ("Cache-Control", "no-store")])
+        return [b"ok"] if method == "GET" else [b""]
     if path in ("/", "/app.js", "/style.css") and method == "GET":
         name, mime = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                       "/style.css": ("style.css", "text/css")}[path]
@@ -149,7 +153,7 @@ def app(environ, start_response):
         start_response("200 OK", [("Content-Type", mime + "; charset=utf-8")])
         return [body]
     try:
-        if not path.startswith("/api/") or method not in ("GET", "POST"):
+        if not path.startswith("/api/") or method not in ("GET", "POST", "HEAD"):
             start_response("404 Not Found", [("Content-Type", "text/plain")])
             return [b"Not found"]
         length = int(environ.get("CONTENT_LENGTH") or 0)
